@@ -4,15 +4,15 @@
 #include <ctime>
 
 class Vehicle {
- protected:
-  time_t timeOfEntry;
-  int ID;
+protected:
+    int id;
+    std::time_t timeOfEntry;
 
- public:
-  Vehicle(int id);
-  int getID();
-  virtual double getParkingDuration();
-  virtual ~Vehicle();
+public:
+    Vehicle(int id);
+    int getID();
+    virtual int getParkingDuration(); // virtual, overridden in derived classes
+    virtual ~Vehicle() {}
 };
 
 #endif

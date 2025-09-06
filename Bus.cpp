@@ -1,8 +1,10 @@
 #include "Bus.h"
 
+#include <ctime>
+
 Bus::Bus(int id) : Vehicle(id) {}
 
-double Bus::getParkingDuration() {
-  double duration = Vehicle::getParkingDuration();
-  return duration * 0.75;
+int Bus::getParkingDuration() {
+  int duration = std::time(nullptr) - timeOfEntry;
+  return (duration * 3) / 4;
 }

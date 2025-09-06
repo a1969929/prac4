@@ -6,7 +6,7 @@
 class Motorbike : public Vehicle {
  public:
   Motorbike(int id);
-  double getParkingDuration();
+  int getParkingDuration();
 };
 
 #endif

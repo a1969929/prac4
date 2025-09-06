@@ -6,7 +6,7 @@
 class Bus : public Vehicle {
  public:
   Bus(int id);
-  double getParkingDuration();
+  int getParkingDuration();
 };
 
 #endif

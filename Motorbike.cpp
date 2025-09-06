@@ -1,8 +1,10 @@
 #include "Motorbike.h"
 
+#include <ctime>
+
 Motorbike::Motorbike(int id) : Vehicle(id) {}
 
-double Motorbike::getParkingDuration() {
-  double duration = Vehicle::getParkingDuration();
-  return duration * 0.85;
+int Motorbike::getParkingDuration() {
+  int duration = std::time(nullptr) - timeOfEntry;
+  return (duration * 17) / 20;
 }

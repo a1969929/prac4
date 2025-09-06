@@ -1,8 +1,10 @@
 #include "Car.h"
 
+#include <ctime>
+
 Car::Car(int id) : Vehicle(id) {}
 
-double Car::getParkingDuration() {
-  double duration = Vehicle::getParkingDuration();
-  return duration * 0.9;
+int Car::getParkingDuration() {
+  int duration = std::time(nullptr) - timeOfEntry;
+  return (duration * 9) / 10;
 }

@@ -1,15 +1,12 @@
 #include "Vehicle.h"
 
-Vehicle::Vehicle(int id) {
-  ID = id;
-  timeOfEntry = time(0);
+#include <ctime>
+
+Vehicle::Vehicle(int id) : id(id) { timeOfEntry = std::time(nullptr); }
+
+int Vehicle::getID() { return id; }
+
+int Vehicle::getParkingDuration() {
+  int duration = std::time(nullptr) - timeOfEntry;
+  return duration;
 }
-
-int Vehicle::getID() { return ID; }
-
-double Vehicle::getParkingDuration() {
-  time_t now = time(0);
-  return difftime(now, timeOfEntry);
-}
-
-Vehicle::~Vehicle() {}
